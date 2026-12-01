@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador Antifalhas - UP System</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #2563eb;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --background: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #334155;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        header {
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        h1 { color: var(--primary); margin: 0 0 10px 0; font-size: 24px; }
+        .badge-company {
+            background-color: var(--secondary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .score-board {
+            display: flex;
+            justify-content: space-between;
+            background: #f1f5f9;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+        .scenario-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-left: 5px solid var(--secondary);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        .client-quote {
+            background: #f8fafc;
+            border-left: 3px solid #cbd5e1;
+            padding: 10px 15px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+        .options-container { display: flex; flex-direction: column; gap: 12px; }
+        .option-btn {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.2s ease;
+        }
+        .option-btn:hover { background: #f1f5f9; border-color: var(--secondary); }
+        .feedback-container { margin-top: 20px; padding: 15px; border-radius: 8px; display: none; }
+        .feedback-success { background-color: #dcfce7; border: 1px solid #bbf7d0; color: #15803d; }
+        .feedback-error { background-color: #fee2e2; border: 1px solid #fecaca; color: #b91c1c; }
+        .action-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 15px;
+            display: none;
+            width: 100%;
+            text-align: center;
+        }
+        .technical-tip { margin-top: 10px; font-size: 13px; color: #64748b; border-top: 1px dashed #cbd5e1; padding-top: 8px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Simulador Antifalhas UP System</h1>
+        <span class="badge-company">FMS Automação Comercial</span>
+    </header>
+    <div class="score-board">
+        <div>Chamado: <span id="current-step">1</span>/4</div>
+        <div>Pontuação: <span id="score-display">0</span> XP</div>
+    </div>
+    <div id="game-area">
+        <div class="scenario-card" id="scenario-box"></div>
+        <div class="options-container" id="options-box"></div>
+        <div class="feedback-container" id="feedback-box"></div>
+        <button class="action-btn" id="next-btn" onclick="nextScenario()">Avançar para o Próximo Chamado</button>
+    </div>
+</div>
+<script>
+    const scenarios = [
+        {
+            id: 1,
+            title: "O Caixa Travado na Hora do Rush",
+            clientType: "Supermercado Pague Menos",
+            description: "O cliente liga desesperado. O PDV parou de responder no meio de uma venda com 30 pessoas na fila do caixa eletrônico comercial.",
+            quote: "O sistema simplesmente congelou quando passei o cartão do cliente. Fica uma ampulheta rodando e não sai disso! Se eu fechar no gerenciador de tarefas perco a venda?",
+            options: [
+                {
+                    text: "Mandar o operador finalizar o processo pelo Gerenciador de Tarefas do Windows, apagar a pasta C:\\Up System\\Temp e reabrir o PDV imediatamente.",
+                    correct: false,
+                    feedback: "Incorreto! Finalizar o processo abruptamente durante uma transação de cartão (TEF/Sitef) pode travar a transação no servidor ou corromper a venda atual no Firebird."
+                },
+                {
+                    text: "Verificar a conexão de rede com o servidor Firebird. Se houver oscilação, checar o serviço 'Firebird Server' no servidor, orientar o caixa a aguardar o timeout da DLL do cartão e verificar se o IP da estação não mudou.",
+                    correct: true,
+                    feedback: "Excelente! Travamentos com ampulheta em transações geralmente indicam perda de resposta do banco de dados (Firebird) ou da DLL do TEF."
+                },
+                {
+                    text: "Pedir para reiniciar o computador do caixa direto no botão de energia (Reset) para limpar a memória RAM.",
+                    correct: false,
+                    feedback: "Perigoso! Forçar o desligamento da máquina do caixa com o UP System aberto pode corromper as tabelas locais do banco de dados."
+                }
+            ]
+        },
+        {
+            id: 2,
+            title: "O Mistério das Notas Fiscais Rejeitadas",
+            clientType: "Pet Shop Banho & Tosa",
+            description: "O cliente relata que desde ontem à tarde, todas as vendas de ração estão saindo com erro de rejeição fiscal de ICMS no UP System.",
+            quote: "O sistema avisa 'Rejeição: Falha na alíquota do produto'. Não mudamos nada no cadastro, por que parou do nada?",
+            options: [
+                {
+                    text: "Reinstalar todo o UP System do zero usando o instalador padrão para restaurar as DLLs fiscais originais.",
+                    correct: false,
+                    feedback: "Ineficiente. O erro não está no software em si, mas sim nas regras de parametrização fiscal ou dados enviados."
+                },
+                {
+                    text: "Pedir para o cliente ignorar o aviso e emitir as notas como 'Consumidor Final Sem Identificação' até o contador resolver.",
+                    correct: false,
+                    feedback: "Incorreto. Emitir documentos com erros fiscais contínuos pode gerar multas severas para o lojista junto à SEFAZ."
+                },
+                {
+                    text: "Checar se houve alteração na legislação tributária do estado para aquele NCM. Orientar o cliente a acessar as Configurações Fiscais do UP System e revisar o vínculo entre a Natureza de Operação e a tributação.",
+                    correct: true,
+                    feedback: "Perfeito! Problemas recorrentes em produtos específicos após períodos normais de funcionamento quase sempre derivam de viradas de tabelas fiscais do NCM ou desconfiguração da tabela de alíquotas."
+                }
+            ]
+        },
+        {
+            id: 3,
+            title: "Impressora Não Fiscal 'Morta'",
+            clientType: "Drogaria DrogaVida",
+            description: "O balcão de medicamentos não consegue imprimir os pedidos para os clientes levarem ao caixa.",
+            quote: "A impressora está ligada com a luz verde acesa, mas o UP System dá a mensagem: 'Erro ao inicializar porta de comunicação (COM3)'. Ninguém mexeu em nada!",
+            options: [
+                {
+                    text: "Identificar se o Windows atualizou e alterou o número da porta virtual COM/USB no Gerenciador de Dispositivos. Ajustar a porta para corresponder à configuração interna do UP System.",
+                    correct: true,
+                    feedback: "Na mosca! Atualizações do Windows costumam remapear portas USB-Serial virtuais. Mudar no Gerenciador de Dispositivos resolve imediatamente."
+                },
+                {
+                    text: "Trocar o cabo de rede da impressora, pois o erro de porta COM indica falha no protocolo TCP/IP.",
+                    correct: false,
+                    feedback: "Incorreto. Se o sistema aponta erro na porta COM3, trata-se de uma conexão local (USB emulação Serial ou Serial Física), não um erro de rede Ethernet."
+                }
+            ]
+        },
+        {
+            id: 4,
+            title: "Lentidão Geral ao Buscar Produtos",
+            clientType: "Material de Construção Silva",
+            description: "O cliente reclama que o UP System está demorando quase 10 segundos para achar um produto quando digitam o nome ou passam o código de barras.",
+            quote: "Antigamente era instantâneo. Agora a barra de pesquisa trava o sistema inteiro toda vez que digitamos um parafuso.",
+            options: [
+                {
+                    text: "Apagar todas as fotos dos produtos anexadas no cadastro do sistema para diminuir o tamanho dos arquivos.",
+                    correct: false,
+                    feedback: "Paliativo. Embora ajude no espaço em disco, o verdadeiro gargalo de pesquisas lentas estruturadas está nos índices do banco de dados Firebird."
+                },
+                {
+                    text: "Mandar o cliente efetuar um backup e rodar a ferramenta de manutenção/otimização do Firebird (GBAK / GFIX) para recriar os índices corrompidos.",
+correct: true,
+feedback: "Brilhante! O UP System roda sobre Firebird. Com o passar do tempo e inserção massiva de itens, o backup/restore via GBAK reconstrói a performance da busca."
+}
+]
+}
+];
+let currentScenarioIndex = 0;
+let score = 0;
+function loadScenario() {
+const scenario = scenarios[currentScenarioIndex];
+document.getElementById("current-step").innerText = currentScenarioIndex + 1;
+const scenarioBox = document.getElementById("scenario-box");
+scenarioBox.innerHTML = <h3>${scenario.title}</h3><p><strong>Cliente:</strong> ${scenario.clientType}</p><p>${scenario.description}</p><div class="client-quote">"O que o cliente diz: ${scenario.quote}"</div>;
+const optionsBox = document.getElementById("options-box");
+optionsBox.innerHTML = "";
+scenario.options.forEach((option, idx) => {
+const button = document.createElement("button");
+button.className = "option-btn";
+button.innerText = option.text;
+button.onclick = () => checkAnswer(idx, button);
+optionsBox.appendChild(button);
+});
+document.getElementById("feedback-box").style.display = "none";
+document.getElementById("next-btn").style.display = "none";
+}
+function checkAnswer(selectedIdx, clickedButton) {
+const scenario = scenarios[currentScenarioIndex];
+const selectedOption = scenario.options[selectedIdx];
+const feedbackBox = document.getElementById("feedback-box");
+document.querySelectorAll(".option-btn").forEach(btn => btn.disabled = true);
+feedbackBox.style.display = "block";
+if (selectedOption.correct) {
+feedbackBox.className = "feedback-container feedback-success";
+feedbackBox.innerHTML = <strong>Resposta Correta! +250 XP</strong><br>${selectedOption.feedback}<div class="technical-tip">🛠️ <em>Dica FMS:</em> Sempre verifique os logs locais e o status do serviço do Firebird!</div>;
+score += 250;
+document.getElementById("score-display").innerText = score;
+clickedButton.style.borderColor = "var(--success)";
+clickedButton.style.backgroundColor = "#e8f5e9";
+} else {
+feedbackBox.className = "feedback-container feedback-error";
+feedbackBox.innerHTML = <strong>Solução Inadequada!</strong><br>${selectedOption.feedback}<div class="technical-tip">💡 <em>Aviso:</em> Reiniciar à força ou reinstalar do zero sem diagnosticar a causa raiz irrita o cliente e não resolve.</div>;
+clickedButton.style.borderColor = "var(--danger)";
+clickedButton.style.backgroundColor = "#ffebee";
+}
+document.getElementById("next-btn").style.display = "block";
+}
+function nextScenario() {
+currentScenarioIndex++;
+if (currentScenarioIndex < scenarios.length) { loadScenario(); }
+else { showFinalResult(); }
+}
+function showFinalResult() {
+let performanceMessage = score === 1000 ? "🏆 Excelente! Você domina o suporte do UP System." : "👍 Bom esforço, revise os pontos onde errou para não deixar o cliente na mão.";
+document.getElementById("game-area").innerHTML =  <div style="text-align: center; padding: 30px 10px;"> <h2>Simulação Concluída!</h2> <p>Sua pontuação final foi de <strong>${score} / 1000 XP</strong></p> <p>${performanceMessage}</p> <button class="action-btn" style="display: block; margin-top: 30px;" onclick="location.reload()">Reiniciar Treinamento</button> </div>;
+}
+
+window.onload = loadScenario;
+</script>
+</body>

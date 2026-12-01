@@ -1,0 +1,1573 @@
+/* ==========================================================================
+   CONFIGURAÇÕES GERAIS
+   ========================================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f7fb;
+    color: #334155;
+}
+
+/* ==========================================================================
+   TÍTULOS DO SITE
+   ========================================================================== */
+
+body:not(.login-page) h1 {
+    text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.4);
+    font-weight: bold;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 40px 0 20px 0;
+    color: #173b65;
+    display: inline-block;
+    transition: transform 0.3s ease, text-shadow 0.3s ease;
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transform: translateZ(0);
+}
+
+body:not(.login-page) h1:hover {
+    transform: translateY(-5px) scale(1.05) translateZ(0);
+    text-shadow: 2px 7px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   MENU DO SITE PRINCIPAL
+   ========================================================================== */
+
+body:not(.login-page) header {
+    background-color: #2563a8;
+    width: 100%;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+body:not(.login-page) header a {
+    font-size: large;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+    background-color: #173b65;
+    border-radius: 15px;
+    padding: 5px 15px;
+    align-self: center;
+    transition: all 0.2s ease-in-out;
+}
+
+body:not(.login-page) header a:hover {
+    color: rgb(255, 255, 255);
+    background-color: #102b49;
+    transform: scale(1.05);
+}
+
+body:not(.login-page) header a:active {
+    background-color: #477db5;
+    transform: scale(0.95);
+}
+
+/* ==========================================================================
+   ESTILOS ORIGINAIS DOS ARQUIVOS
+   ========================================================================== */
+
+#arquivos {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.arquivo {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(23, 59, 101, 0.05),
+                0 1px 3px rgba(23, 59, 101, 0.1);
+    width: 240px;
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #dce6f0;
+}
+
+.arquivo a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    text-decoration: none;
+    color: #173b65;
+    font-weight: 600;
+    font-size: 1.1rem;
+    text-align: center;
+    gap: 16px;
+}
+
+.arquivo img {
+    max-width: 80px;
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.arquivo:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(23, 59, 101, 0.1);
+    border-color: #a9c7e6;
+}
+
+.arquivo:hover img {
+    transform: scale(1.1);
+}
+
+/* ==========================================================================
+   LOGIN - ESTRUTURA GERAL
+   ========================================================================== */
+
+body.login-page {
+    min-height: 100vh;
+    justify-content: flex-start;
+    overflow-x: hidden;
+    overflow-y: auto;
+    position: relative;
+    background: linear-gradient(135deg, #f4f7fb 0%, #e5edf7 100%);
+}
+
+/* ==========================================================================
+   MENU SUPERIOR DO LOGIN
+   ========================================================================== */
+
+.login-page header {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 50px;
+    min-height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 25px;
+    background-color: #2563a8;
+}
+
+.login-page header a {
+    font-size: large;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+    background-color: #173b65;
+    border-radius: 15px;
+    padding: 5px 15px;
+    align-self: center;
+    transition: all 0.2s ease-in-out;
+}
+
+.login-page header a:hover {
+    color: white;
+    background-color: #d6e6f7;
+    transform: scale(1.05);
+}
+
+.login-page header a:active {
+    background-color: #477db5;
+    transform: scale(0.95);
+}
+
+/* ==========================================================================
+   FUNDO DECORATIVO DO LOGIN
+   ========================================================================== */
+
+.login-bg-shapes {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.login-bg-shapes .shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.16;
+    animation: floatShape 10s infinite alternate ease-in-out;
+}
+
+.login-bg-shapes .shape-1 {
+    width: 420px;
+    height: 420px;
+    background: #3b82c4;
+    top: -120px;
+    left: -100px;
+}
+
+.login-bg-shapes .shape-2 {
+    width: 360px;
+    height: 360px;
+    background: #1b5699;
+    bottom: -100px;
+    right: -80px;
+    animation-delay: -5s;
+}
+
+@keyframes floatShape {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(35px, 45px) scale(1.1);
+    }
+}
+
+/* ==========================================================================
+   CENTRALIZAÇÃO DO LOGIN
+   ========================================================================== */
+
+.login-container {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ==========================================================================
+   CARTÃO DE LOGIN
+   ========================================================================== */
+
+.login-card {
+    width: 100%;
+    max-width: 410px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(14px);
+    border: 1px solid #dce6f0;
+    border-top: 4px solid #2563a8;
+    border-radius: 18px;
+    padding: 40px 32px;
+    box-shadow: 0 20px 40px -10px rgba(23, 59, 101, 0.12),
+                0 4px 12px rgba(23, 59, 101, 0.04);
+    animation: loginCardEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   CABEÇALHO DO CARTÃO
+   ========================================================================== */
+
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-logo {
+    width: 68px;
+    height: 68px;
+    border-radius: 16px;
+    object-fit: cover;
+    margin-bottom: 14px;
+    border: 2px solid #e8f1fb;
+    box-shadow: 0 6px 16px rgba(23, 59, 101, 0.1);
+    animation: loginLogoPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s backwards;
+}
+
+.login-page h1.login-title {
+    margin: 0 0 6px 0;
+    font-size: 1.65rem;
+    color: #173b65;
+    text-shadow: none;
+    display: block;
+}
+
+.login-page h1.login-title:hover {
+    transform: none;
+    text-shadow: none;
+}
+
+.login-subtitle {
+    color: #647b94;
+    font-size: 0.92rem;
+    text-align: center;
+    font-weight: normal;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ==========================================================================
+   FORMULÁRIO E CAMPOS
+   ========================================================================== */
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    position: relative;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 18px 14px 8px;
+    background-color: #f8fafc;
+    border: 1.5px solid #cbd8e6;
+    border-radius: 12px;
+    color: #173b65;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.25s ease,
+                box-shadow 0.25s ease,
+                background-color 0.25s ease;
+}
+
+.input-group input:focus {
+    background-color: #ffffff;
+    border-color: #2563a8;
+    box-shadow: 0 0 0 4px rgba(37, 99, 168, 0.12);
+}
+
+.input-group label {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #647b94;
+    font-size: 0.95rem;
+    pointer-events: none;
+    transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.input-group input:focus ~ label,
+.input-group input:not(:placeholder-shown) ~ label {
+    top: 9px;
+    font-size: 0.72rem;
+    color: #2563a8;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   OPÇÕES EXTRAS
+   ========================================================================== */
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #475f79;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+}
+
+.remember-me input {
+    accent-color: #2563a8;
+    cursor: pointer;
+}
+
+.forgot-link {
+    color: #2563a8;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.forgot-link:hover {
+    color: #102b49;
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   BOTÃO DE LOGIN
+   ========================================================================== */
+
+.btn-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 14px;
+    margin-top: 4px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #3b82c4 0%, #173b65 100%);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(23, 59, 101, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(23, 59, 101, 0.35);
+}
+
+.btn-login:active {
+    transform: scale(0.98);
+}
+
+.btn-login svg {
+    transition: transform 0.25s ease;
+}
+
+.btn-login:hover svg {
+    transform: translateX(4px);
+}
+
+/* ==========================================================================
+   ANIMAÇÕES DO LOGIN
+   ========================================================================== */
+
+@keyframes loginCardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes loginLogoPop {
+    from {
+        opacity: 0;
+        transform: scale(0.75);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* CRÉDITOS */
+
+.login-form > p {
+    text-align: right;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: small;
+    font-weight: bold;
+    color: rgba(71, 95, 121, 0.65);
+}
+
+/* ==========================================================================
+   NOVO VISUAL DO REPOSITÓRIO FMS
+   ========================================================================== */
+
+/* FUNDO E CONTEÚDO */
+
+body.home-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f4f7fb, #e8eff7);
+}
+
+body.home-page .home-content {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+/* APRESENTAÇÃO */
+
+body.home-page .home-intro {
+    width: 100%;
+    text-align: center;
+    margin: 15px auto 35px;
+    animation: homeIntroEnter 0.7s ease both;
+}
+
+body.home-page .intro-tag {
+    display: inline-block;
+    padding: 7px 16px;
+    border-radius: 20px;
+    background: #e2edf9;
+    color: #173b65;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+body.home-page .home-intro h1 {
+    display: block;
+    margin: 15px 0 10px;
+    color: #173b65;
+    font-size: 2.2rem;
+    text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.15);
+}
+
+body.home-page .home-intro p {
+    text-align: center;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 15px;
+    font-weight: normal;
+    color: #61758a;
+    line-height: 1.6;
+}
+
+/* ÁREA DOS PROJETOS */
+
+body.home-page #arquivos {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+/* CARTÕES */
+
+body.home-page .arquivo {
+    width: 260px;
+    min-height: 330px;
+    padding: 25px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #dce6f0;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(23, 59, 101, 0.05);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+    animation: projectCardEnter 0.6s ease both;
+}
+
+body.home-page .arquivo:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+body.home-page .arquivo:hover {
+    transform: translateY(-6px);
+    border-color: #8bb5df;
+    box-shadow: 0 12px 25px rgba(23, 59, 101, 0.10);
+}
+
+/* IMAGENS */
+
+body.home-page .project-image {
+    width: 95px;
+    height: 95px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    background: #e8f1fb;
+    border-radius: 18px;
+    transition: transform 0.3s ease;
+}
+
+body.home-page .project-image img {
+    display: block;
+    max-width: 70px;
+    max-height: 70px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+body.home-page .arquivo:hover .project-image {
+    transform: scale(1.05);
+}
+
+body.home-page .arquivo:hover .project-image img {
+    transform: scale(1.1);
+}
+
+/* INFORMAÇÕES DOS PROJETOS */
+
+body.home-page .project-info {
+    width: 100%;
+    flex: 1;
+}
+
+body.home-page .project-category {
+    display: block;
+    margin-bottom: 9px;
+    color: #2563a8;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+}
+
+body.home-page .project-info h2 {
+    margin: 0 0 10px;
+    color: #173b65;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+body.home-page .project-info p {
+    margin-bottom: 20px;
+    color: #61758a;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: normal;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* BOTÕES DE DOWNLOAD */
+
+body.home-page .arquivo .download-link {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 15px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #1edf3e, #21a333);
+    border-radius: 10px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(28, 149, 248, 0.2);
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+body.home-page .arquivo .download-link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(28, 185, 62, 0.3);
+    color: #fff;
+}
+
+body.home-page .arquivo .download-link:active {
+    transform: scale(0.97);
+}
+
+body.home-page .download-link:hover .download-arrow {
+    transform: translateY(3px);
+}
+
+/* RODAPÉ ORIGINAL */
+
+body.home-page .home-footer {
+    margin-top: 35px;
+    text-align: center;
+    color: #71849a;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+/* ANIMAÇÕES DA PÁGINA PRINCIPAL */
+
+@keyframes homeIntroEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes projectCardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE ORIGINAL
+   ========================================================================== */
+
+@media (max-width: 600px) {
+    body.home-page .home-content {
+        padding: 20px 12px;
+    }
+
+    body.home-page .home-intro h1 {
+        font-size: 1.8rem;
+    }
+
+    body.home-page #arquivos {
+        gap: 18px;
+    }
+
+    body.home-page .arquivo {
+        width: 100%;
+        max-width: 320px;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-page header {
+        padding: 0 16px;
+    }
+
+    .login-container {
+        padding: 25px 16px;
+    }
+
+    .login-card {
+        padding: 32px 24px;
+    }
+
+    .form-options {
+        font-size: 0.75rem;
+    }
+}
+
+/* ==========================================================================
+   BOTÃO DE CADASTRO
+   ========================================================================== */
+
+.btn-cadastro {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #2563a8;
+    border-radius: 12px;
+    background: transparent;
+    color: #2563a8;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-cadastro:hover {
+    background: #e8f1fb;
+    transform: translateY(-2px);
+}
+
+.btn-cadastro:active {
+    transform: scale(0.98);
+}
+
+.btn-cadastro:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ==========================================================================
+   BOTÃO FIXO DO WHATSAPP - PÁGINA PRINCIPAL
+   ========================================================================== */
+
+.whatsapp-flutuante {
+    position: fixed;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #25D366;
+    color: white;
+
+    border-radius: 50%;
+    text-decoration: none;
+
+    box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+
+    z-index: 9999;
+
+    transition: background 0.3s, box-shadow 0.3s;
+}
+
+.whatsapp-flutuante svg {
+    width: 36px;
+    height: 36px;
+}
+
+.whatsapp-flutuante:hover {
+    background: #1ebe5d;
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+}
+
+@media (max-width: 600px) {
+    .whatsapp-flutuante {
+        right: 14px;
+        width: 55px;
+        height: 55px;
+    }
+
+    .whatsapp-flutuante svg {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+/* ==========================================================================
+   NOVAS SEÇÕES ABAIXO DOS PROJETOS
+   ========================================================================== */
+
+/* SOBRE O REPOSITÓRIO */
+
+body.home-page .home-about {
+    width: 100%;
+    margin: 75px auto 45px;
+    padding: 45px 35px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #dce6f0;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(23, 59, 101, 0.04);
+    animation: homeIntroEnter 0.7s ease both;
+}
+
+body.home-page .section-tag {
+    display: inline-block;
+    color: #173b65;
+    background: #e2edf9;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+body.home-page .home-about h2,
+body.home-page .home-contact h2 {
+    margin: 16px 0;
+    color: #173b65;
+    font-size: 26px;
+    text-shadow: none;
+}
+
+body.home-page .home-about p {
+    max-width: 720px;
+    margin: 12px auto;
+    color: #61758a;
+    font-size: 15px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* BENEFÍCIOS */
+
+body.home-page .home-benefits {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 35px auto 65px;
+}
+
+body.home-page .benefit-card {
+    flex: 1;
+    min-width: 220px;
+    padding: 28px 22px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #dce6f0;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(23, 59, 101, 0.04);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+body.home-page .benefit-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 22px rgba(23, 59, 101, 0.08);
+}
+
+body.home-page .benefit-icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+body.home-page .benefit-card h3 {
+    color: #173b65;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+body.home-page .benefit-card p {
+    color: #61758a;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* CONTATO */
+
+body.home-page .home-contact {
+    width: 100%;
+    margin: 30px auto 55px;
+    padding: 45px 25px;
+    text-align: center;
+    background: linear-gradient(135deg, #102b49, #2563a8);
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(23, 59, 101, 0.2);
+}
+
+body.home-page .home-contact h2 {
+    color: #ffffff;
+    text-shadow: none;
+}
+
+body.home-page .home-contact p {
+    max-width: 600px;
+    margin: 0 auto 25px;
+    color: #e2edf9;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+body.home-page .home-contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 25px;
+    background: #ffffff;
+    color: #173b65;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.home-page .home-contact a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.18);
+}
+
+/* RODAPÉ COMPLETO */
+
+body.home-page .home-footer {
+    width: 100%;
+    margin: 35px auto 0;
+    padding: 30px 20px 15px;
+    border-top: 1px solid #d5e0ec;
+}
+
+body.home-page .footer-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+body.home-page .footer-content img {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+body.home-page .footer-content h3 {
+    color: #173b65;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+body.home-page .footer-content p {
+    color: #61758a;
+    font-size: 12px;
+}
+
+body.home-page .footer-bottom {
+    padding-top: 15px;
+    border-top: 1px solid #d5e0ec;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+body.home-page .footer-bottom p {
+    color: #71849a;
+    font-size: 11px;
+}
+
+/* RESPONSIVIDADE DAS NOVAS SEÇÕES */
+
+@media (max-width: 600px) {
+    body.home-page .home-about {
+        padding: 35px 20px;
+        margin-top: 50px;
+    }
+
+    body.home-page .home-about h2,
+    body.home-page .home-contact h2 {
+        font-size: 22px;
+    }
+
+    body.home-page .benefit-card {
+        min-width: 100%;
+    }
+
+    body.home-page .footer-bottom {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+
+/* ==========================================================================
+   BOTÃO DE ALTERNÂNCIA DE TEMA
+   ========================================================================== */
+
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #dce6f0;
+    border-radius: 50%;
+
+    background: #ffffff;
+    color: #173b65;
+
+    font-size: 20px;
+    cursor: pointer;
+
+    box-shadow: 0 3px 10px rgba(23, 59, 101, 0.12);
+
+    transition: background 0.25s ease,
+                color 0.25s ease,
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.theme-toggle:hover {
+    transform: rotate(15deg) scale(1.08);
+    box-shadow: 0 5px 14px rgba(23, 59, 101, 0.2);
+}
+
+.theme-toggle:active {
+    transform: scale(0.94);
+}
+
+/* BOTÃO NA PÁGINA PRINCIPAL */
+
+body.home-page header {
+    position: relative;
+}
+
+body.home-page header .theme-toggle {
+    position: absolute;
+    right: 20px;
+    top: 4px;
+}
+
+/* BOTÃO NA TELA DE LOGIN */
+
+body.login-page > .theme-toggle {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    z-index: 10;
+}
+
+/* ==========================================================================
+   MODO ESCURO - CONFIGURAÇÕES GERAIS
+   ========================================================================== */
+
+body.dark-mode {
+    background-color: #101827;
+    color: #dbe5f1;
+}
+
+/* ==========================================================================
+   MODO ESCURO - PÁGINA PRINCIPAL
+   ========================================================================== */
+
+body.home-page.dark-mode {
+    background: linear-gradient(135deg, #101827, #172438);
+}
+
+body.home-page.dark-mode header {
+    background-color: #111f33;
+}
+
+body.home-page.dark-mode header a {
+    background-color: #1e3a5f;
+    color: #ffffff;
+}
+
+body.home-page.dark-mode header a:hover {
+    background-color: #294d78;
+}
+
+body.home-page.dark-mode .home-intro h1,
+body.home-page.dark-mode h1 {
+    color: #e2edfc;
+}
+
+body.home-page.dark-mode .home-intro p {
+    color: #a8bad0;
+}
+
+body.home-page.dark-mode .intro-tag,
+body.home-page.dark-mode .section-tag {
+    background: #203b5c;
+    color: #b9d8fa;
+}
+
+body.home-page.dark-mode .arquivo,
+body.home-page.dark-mode .home-about,
+body.home-page.dark-mode .benefit-card {
+    background: #1b293b;
+    border-color: #30445d;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
+}
+
+body.home-page.dark-mode .arquivo:hover {
+    border-color: #527ba8;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.28);
+}
+
+body.home-page.dark-mode .project-image {
+    background: #263d59;
+}
+
+body.home-page.dark-mode .project-category {
+    color: #7db8f2;
+}
+
+body.home-page.dark-mode .project-info h2,
+body.home-page.dark-mode .home-about h2,
+body.home-page.dark-mode .home-contact h2,
+body.home-page.dark-mode .benefit-card h3,
+body.home-page.dark-mode .footer-content h3 {
+    color: #e2edfc;
+}
+
+body.home-page.dark-mode .project-info p,
+body.home-page.dark-mode .home-about p,
+body.home-page.dark-mode .benefit-card p,
+body.home-page.dark-mode .footer-content p {
+    color: #a8bad0;
+}
+
+body.home-page.dark-mode .home-contact {
+    background: linear-gradient(135deg, #0b1728, #1c4775);
+}
+
+body.home-page.dark-mode .home-contact p {
+    color: #d1e2f5;
+}
+
+body.home-page.dark-mode .home-contact a {
+    background: #dceafa;
+    color: #173b65;
+}
+
+body.home-page.dark-mode .home-footer {
+    border-top-color: #30445d;
+    color: #a8bad0;
+}
+
+body.home-page.dark-mode .footer-bottom {
+    border-top-color: #30445d;
+}
+
+body.home-page.dark-mode .footer-bottom p {
+    color: #94a9c2;
+}
+
+/* Mantém os botões de download e WhatsApp verdes */
+
+body.home-page.dark-mode .arquivo .download-link {
+    background: linear-gradient(135deg, #1edf3e, #21a333);
+    color: #ffffff;
+}
+
+body.home-page.dark-mode .whatsapp-flutuante {
+    background: #25D366;
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   MODO ESCURO - TELA DE LOGIN
+   ========================================================================== */
+
+body.login-page.dark-mode {
+    background: linear-gradient(135deg, #101827 0%, #172438 100%);
+}
+
+body.login-page.dark-mode .login-card {
+    background: rgba(27, 41, 59, 0.96);
+    border-color: #30445d;
+    border-top-color: #3b82c4;
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.4),
+                0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+body.login-page.dark-mode .login-logo {
+    border-color: #30445d;
+}
+
+body.login-page.dark-mode h1.login-title {
+    color: #e2edfc;
+}
+
+body.login-page.dark-mode .login-subtitle {
+    color: #a8bad0;
+}
+
+body.login-page.dark-mode .input-group input {
+    background-color: #142235;
+    border-color: #3b526d;
+    color: #e2edfc;
+}
+
+body.login-page.dark-mode .input-group input:focus {
+    background-color: #1b2d43;
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.13);
+}
+
+body.login-page.dark-mode .input-group label {
+    color: #a8bad0;
+}
+
+body.login-page.dark-mode .input-group input:focus ~ label,
+body.login-page.dark-mode .input-group input:not(:placeholder-shown) ~ label {
+    color: #7db8f2;
+}
+
+body.login-page.dark-mode .form-options {
+    color: #c1d0e0;
+}
+
+body.login-page.dark-mode .remember-me input {
+    accent-color: #60a5fa;
+}
+
+body.login-page.dark-mode .forgot-link {
+    color: #7db8f2;
+}
+
+body.login-page.dark-mode .forgot-link:hover {
+    color: #bfdbfe;
+}
+
+body.login-page.dark-mode .btn-cadastro {
+    border-color: #60a5fa;
+    color: #93c5fd;
+}
+
+body.login-page.dark-mode .btn-cadastro:hover {
+    background: #263d59;
+}
+
+body.login-page.dark-mode .login-form > p {
+    color: rgba(193, 208, 224, 0.65);
+}
+
+body.login-page.dark-mode .theme-toggle {
+    background: #1b293b;
+    border-color: #3b526d;
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   BOTÃO DE TEMA NO MODO ESCURO
+   ========================================================================== */
+
+body.dark-mode .theme-toggle {
+    background: #1b293b;
+    border-color: #3b526d;
+    color: #ffffff;
+}
+
+body.dark-mode .theme-toggle:hover {
+    background: #263d59;
+}
+
+
+/* TRANSIÇÃO CIRCULAR DO TEMA */
+
+::view-transition-group(root) {
+    animation-duration: 5s;
+}
+
+::view-transition-old(root) {
+    animation: none;
+    z-index: 1;
+}
+
+::view-transition-new(root) {
+    z-index: 2;
+    animation: revelarTema 5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes revelarTema {
+    from {
+        clip-path: circle(0px at var(--theme-x) var(--theme-y));
+    }
+
+    to {
+        clip-path: circle(200vmax at var(--theme-x) var(--theme-y));
+    }
+}
+
+
+
+
+/* =========================================
+   ANIMAÇÃO DE SCROLL — ESTILO EDIT
+   ========================================= */
+
+.home-page .fms-edit-element {
+    opacity: 0;
+    filter: blur(7px);
+    transform: translateY(35px);
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.3s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 1.2s ease;
+
+    will-change: opacity, transform, filter;
+}
+
+.home-page .fms-edit-element.fms-edit-visible {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-page .fms-edit-element,
+    .home-page .fms-edit-element.fms-edit-visible {
+        opacity: 1;
+        filter: none;
+        transform: none;
+        transition: none;
+    }
+}
+
+
+
+/* =========================================
+   SCROLLBAR FMS — VERSÃO SIMPLES
+   ========================================= */
+
+.fms-dimension-scroll {
+    position: fixed;
+    top: 105px;
+    right: 12px;
+    bottom: 20px;
+
+    width: 9px;
+    height: auto;
+
+    z-index: 900;
+    display: flex;
+    justify-content: center;
+
+    pointer-events: none;
+}
+
+.fms-dimension-track {
+    position: relative;
+    width: 5px;
+    height: 100%;
+
+    background: rgba(120, 130, 150, 0.15);
+    border-radius: 20px;
+
+    pointer-events: auto;
+    cursor: pointer;
+    transition: width 0.2s ease, background 0.2s ease;
+}
+
+.fms-dimension-track:hover {
+    width: 7px;
+    background: rgba(120, 130, 150, 0.25);
+}
+
+.fms-dimension-thumb {
+    position: absolute;
+    top: 0;
+    left: 50%;
+
+    width: 7px;
+    height: 55px;
+
+    transform: translateX(-50%);
+
+    background: linear-gradient(
+        180deg,
+        #4776e6,
+        #8e54e9
+    );
+
+    border-radius: 20px;
+    box-shadow: 0 2px 8px rgba(71, 118, 230, 0.25);
+
+    cursor: grab;
+    transition: width 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fms-dimension-thumb:hover {
+    width: 9px;
+    box-shadow: 0 2px 12px rgba(71, 118, 230, 0.4);
+}
+
+.fms-dimension-thumb:active {
+    cursor: grabbing;
+}
+
+.fms-dimension-core {
+    display: none;
+}
+
+.fms-dimension-label {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    padding: 5px 10px;
+
+    color: #fff;
+    background: #252b3a;
+
+    font-size: 11px;
+    border-radius: 6px;
+
+    opacity: 0;
+    pointer-events: none;
+    white-space: nowrap;
+
+    transition: opacity 0.2s ease;
+}
+
+.fms-dimension-scroll:hover .fms-dimension-label {
+    opacity: 1;
+}
+
+/* MODO CLARO */
+body.light-mode .fms-dimension-track {
+    background: rgba(50, 60, 80, 0.12);
+}
+
+body.light-mode .fms-dimension-thumb {
+    background: linear-gradient(180deg, #4776e6, #8e54e9);
+}
+
+/* MODO ESCURO */
+body.dark-mode .fms-dimension-track {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* CELULAR */
+@media (max-width: 768px) {
+    .fms-dimension-scroll {
+        right: 4px;
+        top: 100px;
+        bottom: 12px;
+        width: 7px;
+    }
+
+    .fms-dimension-track {
+        width: 4px;
+    }
+
+    .fms-dimension-thumb {
+        width: 6px;
+    }
+
+    .fms-dimension-label {
+        display: none;
+    }
+}
+
+
+/* ESCONDER SCROLLBAR NATIVA DO NAVEGADOR */
+html {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+
+/* =========================================
+   SCROLLBAR FMS — MOVIMENTO SUAVE
+   ========================================= */
+
+/* Evita tremidas e mudanças bruscas */
+.fms-dimension-scroll,
+.fms-dimension-track,
+.fms-dimension-thumb {
+    animation: none !important;
+    transition: none !important;
+}
+
+/* Mantém a largura estável ao passar o mouse */
+.fms-dimension-track,
+.fms-dimension-track:hover {
+    width: 5px !important;
+}
+
+.fms-dimension-thumb,
+.fms-dimension-thumb:hover {
+    width: 7px !important;
+    transform: translateX(-50%) !important;
+}
+
+/* Não exibe a scrollbar na tela de login */
+body:not(.home-page) .fms-dimension-scroll {
+    display: none !important;
+}
+
+/* Exibe somente na página principal */
+body.home-page .fms-dimension-scroll {
+    display: flex !important;
+}
